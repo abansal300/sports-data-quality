@@ -1,0 +1,49 @@
+# =====================================================================
+# Reconciliation policy — the single most defensible artifact in this
+# project. Per-field strategy for resolving cross-source disagreement.
+#
+# Strategies:
+#   precedence         pick the first source (by `order`) that has a value.
+#   tolerance          if values differ by <= `tolerance`, take `prefer`
+#                      source and log a SOFT disagreement; if they differ
+#                      by more, fall back to precedence and log it loudly.
+#   agreement_required if values differ by more than `tolerance`, do NOT
+#                      silently pick — quarantine the whole row for review.
+#
+# DECISION (be able to defend this): points use agreement_required
+# because a disagreement means one source is simply wrong, and picking
+# silently would launder an error into "truth". Minutes use tolerance
+# because sources genuinely round differently — a 0.5 min diff is not
+# an error. Rebounds use precedence because the official feed is the
+# scorer of record for hustle stats.
+# =====================================================================
+
+source_order: [nba_stats, espn]   # global precedence when not overridden
+
+fields:
+  pts:
+    strategy: agreement_required
+    tolerance: 0
+  min:
+    strategy: tolerance
+    tolerance: 1.0
+    prefer: nba_stats
+  reb:
+    strategy: precedence
+  ast:
+    strategy: precedence
+  fgm:
+    strategy: agreement_required
+    tolerance: 0
+  fga:
+    strategy: agreement_required
+    tolerance: 0
+  fg3m:
+    strategy: precedence
+  ftm:
+    strategy: precedence
+  fta:
+    strategy: precedence
+
+default:
+  strategy: precedence

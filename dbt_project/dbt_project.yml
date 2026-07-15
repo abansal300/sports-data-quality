@@ -1,0 +1,8 @@
+name: sports_dq
+version: "1.0"
+profile: sports_dq
+model-paths: ["models"]
+models:
+  sports_dq:
+    staging:
+      +materialized: view

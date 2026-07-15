@@ -1,0 +1,9 @@
+psycopg2-binary>=2.9
+PyYAML>=6.0
+pandas>=2.0
+streamlit>=1.30
+requests>=2.31
+pytest>=8.0
+# live NBA source (optional): nba_api
+# orchestration (optional):   dagster dagster-webserver
+# dbt staging (optional):     dbt-postgres

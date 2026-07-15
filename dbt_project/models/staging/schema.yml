@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: public
+    tables:
+      - name: raw_player_game
+
+models:
+  - name: stg_player_game_nba_stats
+    columns:
+      - name: pts
+        tests: [not_null]
+      - name: source_player_id
+        tests: [not_null]
+  - name: stg_player_game_espn
+    columns:
+      - name: pts
+        tests: [not_null]
+      - name: source_player_id
+        tests: [not_null]
